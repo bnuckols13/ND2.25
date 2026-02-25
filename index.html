@@ -1,0 +1,1051 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Your Body Knows — Interoception & Body Trust | ND Affinity Group</title>
+    <style>
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+
+        :root {
+            --primary-teal: #5EEAD4;
+            --deep-teal: #14B8A6;
+            --soft-purple: #C084FC;
+            --gentle-lavender: #B19CD9;
+            --warm-rose: #FDA4AF;
+            --calm-blue: #93C5FD;
+            --sage: #87A878;
+            --earth-green: #6B8E23;
+            --midnight: #1E293B;
+            --slate: #475569;
+            --warm-gray: #6B6B6B;
+            --pearl: #F8FAFC;
+            --gradient-calm: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            --gradient-nature: linear-gradient(135deg, #5EEAD4 0%, #93C5FD 100%);
+            --gradient-warm: linear-gradient(135deg, #FDA4AF 0%, #C084FC 100%);
+            --gradient-earth: linear-gradient(135deg, #87A878 0%, #7BA7BC 100%);
+        }
+
+        body {
+            font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Oxygen, Ubuntu, sans-serif;
+            background: linear-gradient(135deg, #5EEAD410 0%, #B19CD910 100%);
+            min-height: 100vh;
+            color: var(--midnight);
+            line-height: 1.7;
+            overflow-x: hidden;
+        }
+
+        .bg-shape {
+            position: fixed;
+            border-radius: 50%;
+            filter: blur(80px);
+            opacity: 0.2;
+            pointer-events: none;
+            z-index: 0;
+        }
+        .bg-1 { width: 380px; height: 380px; background: var(--primary-teal); top: -120px; right: -100px; animation: float 26s infinite ease-in-out; }
+        .bg-2 { width: 420px; height: 420px; background: var(--gentle-lavender); bottom: -150px; left: -150px; animation: float 22s infinite ease-in-out; animation-delay: -8s; }
+        .bg-3 { width: 280px; height: 280px; background: var(--warm-rose); top: 50%; right: 5%; animation: float 19s infinite ease-in-out; animation-delay: -14s; }
+
+        @keyframes float {
+            0%, 100% { transform: translate(0,0) scale(1); }
+            33% { transform: translate(25px, -25px) scale(1.08); }
+            66% { transform: translate(-18px, 18px) scale(0.93); }
+        }
+
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(18px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        @keyframes breathe {
+            0%, 100% { transform: scale(1); opacity: 0.7; }
+            50% { transform: scale(1.06); opacity: 1; }
+        }
+
+        @media (prefers-reduced-motion: reduce) {
+            * { animation-duration: 0.01ms !important; transition-duration: 0.01ms !important; }
+        }
+
+        .container {
+            max-width: 900px;
+            margin: 0 auto;
+            padding: 2rem;
+            position: relative;
+            z-index: 1;
+        }
+
+        /* HEADER */
+        .header {
+            text-align: center;
+            margin-bottom: 2.5rem;
+            animation: fadeIn 0.8s ease both;
+        }
+
+        .header-eyebrow {
+            font-size: 0.85rem;
+            font-weight: 600;
+            letter-spacing: 0.12em;
+            color: var(--deep-teal);
+            text-transform: uppercase;
+            margin-bottom: 0.5rem;
+        }
+
+        h1 {
+            font-size: 2.4rem;
+            font-weight: 800;
+            line-height: 1.2;
+            background: var(--gradient-calm);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+            margin-bottom: 0.6rem;
+        }
+
+        .subtitle {
+            font-size: 1.05rem;
+            color: var(--warm-gray);
+            font-style: italic;
+        }
+
+        /* SECTION NAV */
+        .section-nav {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 0.6rem;
+            justify-content: center;
+            margin-bottom: 2.5rem;
+        }
+
+        .nav-pill {
+            padding: 0.55rem 1.3rem;
+            border-radius: 50px;
+            background: white;
+            border: none;
+            color: var(--slate);
+            cursor: pointer;
+            font-size: 0.9rem;
+            font-weight: 600;
+            box-shadow: 0 3px 12px rgba(0,0,0,0.07);
+            transition: all 0.25s ease;
+        }
+
+        .nav-pill:hover { transform: translateY(-2px); box-shadow: 0 5px 18px rgba(0,0,0,0.11); }
+        .nav-pill.active { background: var(--gradient-nature); color: white; }
+
+        /* SECTIONS */
+        .section { display: none; animation: fadeIn 0.5s ease both; }
+        .section.active { display: block; }
+
+        /* CARDS */
+        .card {
+            background: white;
+            border-radius: 20px;
+            padding: 2rem;
+            box-shadow: 0 8px 35px rgba(0,0,0,0.07);
+            margin-bottom: 2rem;
+            position: relative;
+            overflow: hidden;
+            transition: transform 0.3s ease, box-shadow 0.3s ease;
+        }
+
+        .card::before {
+            content: '';
+            position: absolute;
+            top: 0; left: 0; right: 0;
+            height: 4px;
+        }
+        .card.nature::before { background: var(--gradient-nature); }
+        .card.warm::before { background: var(--gradient-warm); }
+        .card.earth::before { background: var(--gradient-earth); }
+        .card.calm::before { background: var(--gradient-calm); }
+
+        .card h2 {
+            font-size: 1.6rem;
+            font-weight: 700;
+            color: var(--midnight);
+            margin-bottom: 1.2rem;
+            display: flex;
+            align-items: center;
+            gap: 0.75rem;
+            flex-wrap: wrap;
+        }
+
+        .icon-circle {
+            width: 40px;
+            height: 40px;
+            border-radius: 12px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: white;
+            font-size: 1.1rem;
+            flex-shrink: 0;
+        }
+
+        .icon-nature { background: var(--gradient-nature); }
+        .icon-warm { background: var(--gradient-warm); }
+        .icon-earth { background: var(--gradient-earth); }
+        .icon-calm { background: var(--gradient-calm); }
+
+        .timing-badge {
+            font-size: 0.75rem;
+            font-weight: 600;
+            padding: 0.25rem 0.75rem;
+            border-radius: 20px;
+            background: rgba(94, 234, 212, 0.12);
+            color: var(--deep-teal);
+        }
+
+        /* ROSE BUD THORN */
+        .rbt-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+            gap: 1rem;
+            margin: 1.5rem 0;
+        }
+
+        .rbt-card {
+            padding: 1.5rem;
+            border-radius: 16px;
+            text-align: center;
+            transition: transform 0.3s ease;
+        }
+        .rbt-card:hover { transform: translateY(-4px); }
+
+        .rbt-rose { background: linear-gradient(135deg, rgba(253,164,175,0.15) 0%, rgba(253,164,175,0.05) 100%); border: 1px solid rgba(253,164,175,0.35); }
+        .rbt-bud  { background: linear-gradient(135deg, rgba(135,168,120,0.15) 0%, rgba(135,168,120,0.05) 100%); border: 1px solid rgba(135,168,120,0.35); }
+        .rbt-thorn{ background: linear-gradient(135deg, rgba(177,156,217,0.15) 0%, rgba(177,156,217,0.05) 100%); border: 1px solid rgba(177,156,217,0.35); }
+
+        .rbt-symbol { font-size: 2rem; display: block; margin-bottom: 0.5rem; }
+        .rbt-label { font-weight: 700; font-size: 1.05rem; color: var(--midnight); margin-bottom: 0.3rem; }
+        .rbt-desc { font-size: 0.88rem; color: var(--slate); }
+
+        /* TOPIC QUESTION */
+        .topic-question {
+            background: linear-gradient(135deg, rgba(94,234,212,0.1) 0%, rgba(147,197,253,0.1) 100%);
+            border-left: 4px solid var(--primary-teal);
+            padding: 1.25rem 1.5rem;
+            border-radius: 0 12px 12px 0;
+            margin-top: 1.5rem;
+        }
+
+        .tq-label {
+            font-size: 0.8rem;
+            font-weight: 700;
+            letter-spacing: 0.08em;
+            color: var(--deep-teal);
+            text-transform: uppercase;
+            margin-bottom: 0.5rem;
+        }
+
+        .topic-question p {
+            color: var(--midnight);
+            font-size: 1.05rem;
+            font-style: italic;
+            line-height: 1.6;
+        }
+
+        /* PASS REMINDER */
+        .pass-reminder {
+            display: flex;
+            align-items: flex-start;
+            gap: 0.75rem;
+            background: rgba(94,234,212,0.07);
+            border-radius: 12px;
+            padding: 1rem 1.25rem;
+            margin-top: 1.25rem;
+            font-size: 0.92rem;
+            color: var(--slate);
+        }
+
+        .pass-reminder .sym { color: var(--deep-teal); font-size: 1rem; flex-shrink: 0; margin-top: 2px; }
+
+        /* INFO BLOCKS */
+        .info-block {
+            padding: 1.5rem;
+            border-radius: 14px;
+            margin-bottom: 1.25rem;
+        }
+
+        .info-block.teal { background: linear-gradient(135deg, rgba(94,234,212,0.1) 0%, rgba(147,197,253,0.08) 100%); }
+        .info-block.warm { background: linear-gradient(135deg, rgba(253,164,175,0.1) 0%, rgba(192,132,252,0.08) 100%); }
+        .info-block.earth { background: linear-gradient(135deg, rgba(135,168,120,0.12) 0%, rgba(123,167,188,0.08) 100%); }
+        .info-block.lavender { background: linear-gradient(135deg, rgba(177,156,217,0.12) 0%, rgba(192,132,252,0.08) 100%); }
+
+        .info-block h3 { color: var(--deep-teal); margin-bottom: 0.75rem; font-size: 1.1rem; }
+        .info-block p  { color: var(--slate); line-height: 1.8; }
+
+        /* STYLED LIST */
+        .styled-list {
+            list-style: none;
+            padding: 0;
+            margin: 0.75rem 0;
+        }
+
+        .styled-list li {
+            display: flex;
+            align-items: flex-start;
+            gap: 0.75rem;
+            padding: 0.5rem 0;
+            color: var(--slate);
+            line-height: 1.65;
+            border-bottom: 1px solid rgba(0,0,0,0.04);
+            font-size: 0.97rem;
+        }
+
+        .styled-list li:last-child { border-bottom: none; }
+        .styled-list li .sym { color: var(--deep-teal); flex-shrink: 0; margin-top: 3px; }
+
+        /* DISCUSSION BOX */
+        .discussion-box {
+            background: linear-gradient(135deg, rgba(253,164,175,0.08) 0%, rgba(192,132,252,0.08) 100%);
+            border: 1px solid rgba(192,132,252,0.25);
+            border-radius: 14px;
+            padding: 1.5rem;
+            margin-top: 1.5rem;
+        }
+
+        .discussion-box .disc-label {
+            font-size: 0.78rem;
+            font-weight: 700;
+            letter-spacing: 0.1em;
+            text-transform: uppercase;
+            color: var(--soft-purple);
+            margin-bottom: 0.75rem;
+        }
+
+        .discussion-box ul {
+            list-style: none;
+            padding: 0;
+        }
+
+        .discussion-box ul li {
+            padding: 0.55rem 0;
+            color: var(--midnight);
+            font-size: 0.97rem;
+            border-bottom: 1px solid rgba(192,132,252,0.12);
+            line-height: 1.6;
+        }
+
+        .discussion-box ul li:last-child { border-bottom: none; }
+        .discussion-box ul li::before { content: "◈ "; color: var(--soft-purple); }
+
+        /* NERVOUS SYSTEM DIAGRAM */
+        .ns-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+            gap: 1rem;
+            margin: 1.25rem 0;
+        }
+
+        .ns-card {
+            padding: 1.4rem;
+            border-radius: 14px;
+            text-align: center;
+            transition: transform 0.25s ease;
+        }
+        .ns-card:hover { transform: translateY(-4px); }
+
+        .ns-safe  { background: linear-gradient(135deg, rgba(135,168,120,0.15) 0%, rgba(94,234,212,0.1) 100%); border: 1px solid rgba(135,168,120,0.3); }
+        .ns-mob   { background: linear-gradient(135deg, rgba(253,164,175,0.15) 0%, rgba(253,200,100,0.08) 100%); border: 1px solid rgba(253,164,175,0.35); }
+        .ns-shut  { background: linear-gradient(135deg, rgba(177,156,217,0.15) 0%, rgba(147,197,253,0.1) 100%); border: 1px solid rgba(177,156,217,0.3); }
+
+        .ns-icon { font-size: 2rem; margin-bottom: 0.5rem; display: block; }
+        .ns-title { font-weight: 700; font-size: 1rem; color: var(--midnight); margin-bottom: 0.3rem; }
+        .ns-state { font-size: 0.82rem; font-style: italic; color: var(--slate); margin-bottom: 0.6rem; }
+        .ns-desc  { font-size: 0.87rem; color: var(--slate); line-height: 1.55; }
+
+        /* BODY SIGNALS EXPLORER */
+        .signal-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+            gap: 1rem;
+            margin: 1.25rem 0;
+        }
+
+        .signal-card {
+            background: white;
+            border-radius: 14px;
+            border: 2px solid transparent;
+            padding: 1.25rem;
+            cursor: pointer;
+            transition: all 0.25s ease;
+            box-shadow: 0 3px 12px rgba(0,0,0,0.06);
+        }
+
+        .signal-card:hover, .signal-card.open {
+            border-color: var(--primary-teal);
+            box-shadow: 0 6px 20px rgba(94,234,212,0.18);
+            transform: translateY(-3px);
+        }
+
+        .signal-card-header {
+            display: flex;
+            align-items: center;
+            gap: 0.75rem;
+        }
+
+        .signal-icon { font-size: 1.6rem; }
+        .signal-title { font-weight: 700; font-size: 1rem; color: var(--midnight); }
+        .signal-subtitle { font-size: 0.82rem; color: var(--deep-teal); margin-top: 0.15rem; }
+        .signal-arrow { margin-left: auto; color: var(--deep-teal); font-size: 0.85rem; transition: transform 0.25s ease; }
+        .signal-card.open .signal-arrow { transform: rotate(180deg); }
+
+        .signal-body {
+            display: none;
+            margin-top: 1rem;
+            padding-top: 1rem;
+            border-top: 1px solid rgba(94,234,212,0.2);
+        }
+
+        .signal-card.open .signal-body { display: block; }
+
+        .signal-nd { color: var(--slate); font-size: 0.9rem; margin-bottom: 0.6rem; line-height: 1.65; }
+        .signal-reframe { font-size: 0.88rem; color: var(--deep-teal); font-style: italic; }
+
+        /* REFRAME CARDS */
+        .reframe-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+            gap: 1rem;
+            margin: 1.25rem 0;
+        }
+
+        .reframe-card {
+            border-radius: 14px;
+            overflow: hidden;
+        }
+
+        .reframe-old {
+            background: rgba(177,156,217,0.12);
+            padding: 1rem 1.25rem;
+        }
+
+        .reframe-new {
+            background: linear-gradient(135deg, rgba(94,234,212,0.12) 0%, rgba(135,168,120,0.12) 100%);
+            padding: 1rem 1.25rem;
+        }
+
+        .reframe-label {
+            font-size: 0.75rem;
+            font-weight: 700;
+            letter-spacing: 0.08em;
+            text-transform: uppercase;
+            margin-bottom: 0.4rem;
+        }
+
+        .label-old { color: var(--gentle-lavender); }
+        .label-new { color: var(--deep-teal); }
+
+        .reframe-old p { color: var(--slate); font-size: 0.92rem; line-height: 1.55; }
+        .reframe-new p { color: var(--midnight); font-size: 0.92rem; line-height: 1.55; font-weight: 500; }
+
+        /* PRACTICE PROMPTS */
+        .practice-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+            gap: 1.25rem;
+            margin: 1.25rem 0;
+        }
+
+        .practice-card {
+            background: white;
+            border-radius: 14px;
+            padding: 1.5rem;
+            box-shadow: 0 4px 16px rgba(0,0,0,0.07);
+            border-top: 3px solid var(--primary-teal);
+            transition: transform 0.25s ease;
+        }
+
+        .practice-card:hover { transform: translateY(-4px); }
+        .practice-card h4 { color: var(--deep-teal); margin-bottom: 0.6rem; font-size: 1rem; }
+        .practice-card p  { color: var(--slate); font-size: 0.91rem; line-height: 1.65; }
+
+        /* CLOSING */
+        .affirmation-block {
+            background: var(--gradient-calm);
+            border-radius: 16px;
+            padding: 2rem;
+            text-align: center;
+            color: white;
+            margin-bottom: 1.5rem;
+        }
+
+        .affirmation-block blockquote {
+            font-size: 1.25rem;
+            font-style: italic;
+            line-height: 1.65;
+            font-weight: 500;
+        }
+
+        .affirmation-block cite {
+            display: block;
+            margin-top: 0.75rem;
+            font-size: 0.85rem;
+            opacity: 0.8;
+        }
+
+        .closing-prompts {
+            list-style: none;
+            padding: 0;
+        }
+
+        .closing-prompts li {
+            padding: 0.75rem 0;
+            color: var(--slate);
+            border-bottom: 1px solid rgba(0,0,0,0.06);
+            font-size: 0.97rem;
+            display: flex;
+            gap: 0.75rem;
+            align-items: flex-start;
+        }
+
+        .closing-prompts li:last-child { border-bottom: none; }
+        .closing-prompts li .sym { color: var(--deep-teal); flex-shrink: 0; }
+
+        /* RESPONSIVE */
+        @media (max-width: 768px) {
+            h1 { font-size: 1.9rem; }
+            .container { padding: 1rem; }
+            .card { padding: 1.4rem; }
+            .section-nav { gap: 0.4rem; }
+            .nav-pill { font-size: 0.82rem; padding: 0.45rem 1rem; }
+        }
+    </style>
+</head>
+<body>
+
+<div class="bg-shape bg-1"></div>
+<div class="bg-shape bg-2"></div>
+<div class="bg-shape bg-3"></div>
+
+<div class="container">
+
+    <!-- HEADER -->
+    <div class="header">
+        <div class="header-eyebrow">ND Affinity Group · Session 9</div>
+        <h1>Your Body Knows</h1>
+        <p class="subtitle">Interoception, Body Trust & the Neurodivergent Nervous System</p>
+    </div>
+
+    <!-- SECTION NAV -->
+    <nav class="section-nav" aria-label="Session sections">
+        <button class="nav-pill active" onclick="showSection(0)">🌹 Check-In</button>
+        <button class="nav-pill" onclick="showSection(1)">◎ Framing</button>
+        <button class="nav-pill" onclick="showSection(2)">⚡ Nervous System</button>
+        <button class="nav-pill" onclick="showSection(3)">◈ Body Signals</button>
+        <button class="nav-pill" onclick="showSection(4)">✦ Reclaiming Trust</button>
+        <button class="nav-pill" onclick="showSection(5)">❀ Closing</button>
+    </nav>
+
+    <!-- ─── SECTION 0: CHECK-IN ─── -->
+    <div class="section active" id="s0">
+
+        <div class="card nature">
+            <h2>
+                <div class="icon-circle icon-nature" aria-hidden="true">✿</div>
+                Opening Check-In
+                <span class="timing-badge">10–15 min</span>
+            </h2>
+            <p style="color: var(--slate); margin-bottom: 1.5rem; line-height: 1.8;">
+                Welcome. Before we get into today's topic, let's arrive together. Passes are always okay — 
+                you can share all three, just one, or simply say "I'm here." Movement, fidgets, and cameras 
+                off are all welcome. This is your space.
+            </p>
+
+            <div class="rbt-grid">
+                <div class="rbt-card rbt-rose">
+                    <span class="rbt-symbol">✿</span>
+                    <div class="rbt-label">Rose</div>
+                    <div class="rbt-desc">Something good, bright, or appreciated from your week</div>
+                </div>
+                <div class="rbt-card rbt-bud">
+                    <span class="rbt-symbol">❀</span>
+                    <div class="rbt-label">Bud</div>
+                    <div class="rbt-desc">Something you're looking forward to, or starting to grow</div>
+                </div>
+                <div class="rbt-card rbt-thorn">
+                    <span class="rbt-symbol">✧</span>
+                    <div class="rbt-label">Thorn</div>
+                    <div class="rbt-desc">A challenge, difficulty, or something that's been hard</div>
+                </div>
+            </div>
+
+            <div class="topic-question">
+                <div class="tq-label">+ Today's Topic Question</div>
+                <p>"Think of a time your body was sending you a signal — hunger, tiredness, pain, a 'something feels off' feeling. Did you trust it? What got in the way, or what helped you listen?"</p>
+            </div>
+
+            <div class="pass-reminder">
+                <span class="sym">◇</span>
+                <div><strong>Passes are always welcome.</strong> There's no right answer here. Sitting with the question is enough.</div>
+            </div>
+        </div>
+
+    </div>
+
+    <!-- ─── SECTION 1: FRAMING ─── -->
+    <div class="section" id="s1">
+
+        <div class="card earth">
+            <h2>
+                <div class="icon-circle icon-earth" aria-hidden="true">◎</div>
+                Framing for Today
+                <span class="timing-badge">5 min</span>
+            </h2>
+            <p style="color: var(--slate); line-height: 1.8; margin-bottom: 1.25rem;">
+                Today we're exploring <strong>interoception</strong> — the body's ability to sense itself from the inside. 
+                Things like hunger, fullness, pain, fatigue, temperature, a racing heart, or that 
+                hard-to-name feeling that something is off.
+            </p>
+            <p style="color: var(--slate); line-height: 1.8; margin-bottom: 1.5rem;">
+                For many neurodivergent people, interoceptive signals work <em>differently</em>. Not wrong. Not broken. 
+                Different. And a lifetime of being told "you can't really be that hungry/tired/in pain" can 
+                teach us to stop trusting what our bodies know.
+            </p>
+
+            <div class="info-block teal">
+                <h3>The Core Message Today</h3>
+                <p>
+                    <strong>Your body has always been communicating with you.</strong> The goal isn't to fix your 
+                    nervous system — it's to build a relationship with it. To learn its language. 
+                    To trust yourself again, or perhaps for the first time.
+                </p>
+            </div>
+
+            <div class="info-block warm">
+                <h3>What This Session Is <em>Not</em></h3>
+                <p>
+                    This is not about telling your body what it should feel, overriding your experience, 
+                    or forcing "positive thinking" about physical sensations. We're not here to dismiss 
+                    real pain or override real signals. We're here to listen more closely — on your terms.
+                </p>
+            </div>
+
+            <div class="discussion-box">
+                <div class="disc-label">◈ Discussion Prompt</div>
+                <ul>
+                    <li>Has anyone ever told you that your body sensations weren't real, accurate, or "that bad"? What impact did that have?</li>
+                    <li>Are there signals from your body that you've learned to trust? Any you tend to doubt?</li>
+                </ul>
+            </div>
+
+            <div class="pass-reminder">
+                <span class="sym">◇</span>
+                <div>Pass is always available. These are heavy questions — you can listen and absorb without sharing.</div>
+            </div>
+        </div>
+
+    </div>
+
+    <!-- ─── SECTION 2: NERVOUS SYSTEM ─── -->
+    <div class="section" id="s2">
+
+        <div class="card nature">
+            <h2>
+                <div class="icon-circle icon-nature" aria-hidden="true">⚡</div>
+                The ND Nervous System
+                <span class="timing-badge">12 min</span>
+            </h2>
+            <p style="color: var(--slate); line-height: 1.8; margin-bottom: 1.5rem;">
+                Your nervous system is your body's intelligence network — constantly scanning the environment and 
+                your inner world to answer one question: <strong><em>Am I safe?</em></strong> 
+                For neurodivergent people, this system is often more sensitive, more responsive, 
+                and processes information differently. That's not a flaw. That's a feature — and understanding it 
+                changes everything.
+            </p>
+
+            <h3 style="color: var(--deep-teal); margin-bottom: 1rem;">Three Nervous System States (Polyvagal-Informed)</h3>
+
+            <div class="ns-grid">
+                <div class="ns-card ns-safe">
+                    <span class="ns-icon">🌿</span>
+                    <div class="ns-title">Ventral Vagal</div>
+                    <div class="ns-state">Safe & Social</div>
+                    <div class="ns-desc">Body feels regulated. You can connect, think clearly, access curiosity and play. Signals feel readable.</div>
+                </div>
+                <div class="ns-card ns-mob">
+                    <span class="ns-icon">⚡</span>
+                    <div class="ns-title">Sympathetic</div>
+                    <div class="ns-state">Fight or Flight</div>
+                    <div class="ns-desc">Body mobilizes for action. Signals amplify. Hunger becomes urgent, pain feels louder, everything feels "too much."</div>
+                </div>
+                <div class="ns-card ns-shut">
+                    <span class="ns-icon">🌊</span>
+                    <div class="ns-title">Dorsal Vagal</div>
+                    <div class="ns-state">Shutdown / Freeze</div>
+                    <div class="ns-desc">Body goes quiet. Signals fade or disappear. Hunger, pain, and fatigue can become hard to detect at all.</div>
+                </div>
+            </div>
+
+            <div class="info-block teal" style="margin-top: 1.5rem;">
+                <h3>Why ND Brains Experience This Differently</h3>
+                <p>
+                    Neurodivergent nervous systems often spend more time in activated or shutdown states, 
+                    shift between states more quickly, and experience those states more intensely. 
+                    Sensory differences mean that interoceptive signals — the body's internal sensing — 
+                    can be amplified, muted, delayed, or hard to locate. None of this is a failure 
+                    of self-awareness. It's neurological difference.
+                </p>
+            </div>
+
+            <div class="info-block warm" style="margin-top: 1rem;">
+                <h3>The Shutdown-Interoception Connection</h3>
+                <p>
+                    When we spend time in dorsal vagal shutdown — which chronic stress, trauma, and 
+                    chronic invalidation can create — the body's internal signals get quieter. 
+                    Hunger disappears. Fatigue blurs into numbness. Pain becomes background noise. 
+                    This is a protective response, not a character flaw. Recovery means slowly, 
+                    safely reconnecting with those quieted signals.
+                </p>
+            </div>
+
+            <div class="discussion-box">
+                <div class="disc-label">◈ Discussion Prompts</div>
+                <ul>
+                    <li>Which state do you find yourself in most often? Does it shift depending on the environment?</li>
+                    <li>Do your body signals get louder when activated, quieter when shut down — or something else?</li>
+                    <li>What helps you move toward "safe and social"? What pulls you away from it?</li>
+                </ul>
+            </div>
+
+            <div class="pass-reminder">
+                <span class="sym">◇</span>
+                <div>Take what resonates, leave what doesn't. You know your body better than any model does.</div>
+            </div>
+        </div>
+
+    </div>
+
+    <!-- ─── SECTION 3: BODY SIGNALS ─── -->
+    <div class="section" id="s3">
+
+        <div class="card warm">
+            <h2>
+                <div class="icon-circle icon-warm" aria-hidden="true">◈</div>
+                Body Signals & ND Experience
+                <span class="timing-badge">12 min</span>
+            </h2>
+            <p style="color: var(--slate); line-height: 1.8; margin-bottom: 1.5rem;">
+                Tap each signal to explore how it might work differently in neurodivergent bodies — and a reframe 
+                that centers trust instead of pathology.
+            </p>
+
+            <div class="signal-grid">
+
+                <div class="signal-card" onclick="toggleSignal(this)">
+                    <div class="signal-card-header">
+                        <span class="signal-icon">🍽️</span>
+                        <div>
+                            <div class="signal-title">Hunger & Fullness</div>
+                            <div class="signal-subtitle">Appetite signals</div>
+                        </div>
+                        <span class="signal-arrow">▼</span>
+                    </div>
+                    <div class="signal-body">
+                        <p class="signal-nd">Many ND people experience delayed, absent, or intensely sudden hunger cues. Hyperfocus can completely override appetite. Sensory differences can make eating complicated — textures, smells, or the social aspects of meals create their own noise on top of the signal. "I forgot to eat" and "I can't stop eating" can both be true in the same person.</p>
+                        <p class="signal-reframe">✦ Your appetite cues are real, even when they're quiet or irregular. Learning to check in with your body at regular intervals — not just when you notice hunger — is a form of self-care, not a sign that something is wrong with you.</p>
+                    </div>
+                </div>
+
+                <div class="signal-card" onclick="toggleSignal(this)">
+                    <div class="signal-card-header">
+                        <span class="signal-icon">😴</span>
+                        <div>
+                            <div class="signal-title">Fatigue & Rest</div>
+                            <div class="signal-subtitle">Energy & sleep signals</div>
+                        </div>
+                        <span class="signal-arrow">▼</span>
+                    </div>
+                    <div class="signal-body">
+                        <p class="signal-nd">ND nervous systems often don't send clear "I'm tired" signals until they hit a wall — or send fatigue signals constantly even after rest (hello, burnout). Hyperfocus can mask exhaustion for hours. The demand to "push through" from a world that doesn't understand ND energy patterns creates chronic overextension.</p>
+                        <p class="signal-reframe">✦ Rest isn't earned by productivity — it's a biological need. Your body's fatigue signals may be different in timing or intensity, but they are real. Protecting rest is protecting your nervous system.</p>
+                    </div>
+                </div>
+
+                <div class="signal-card" onclick="toggleSignal(this)">
+                    <div class="signal-card-header">
+                        <span class="signal-icon">⚡</span>
+                        <div>
+                            <div class="signal-title">Pain & Discomfort</div>
+                            <div class="signal-subtitle">Physical pain signals</div>
+                        </div>
+                        <span class="signal-arrow">▼</span>
+                    </div>
+                    <div class="signal-body">
+                        <p class="signal-nd">Pain processing differs widely in ND people. Some experience pain amplification — sensory sensitivity means what others find mildly uncomfortable is genuinely painful. Others have high pain tolerance or delayed pain awareness, discovering injuries hours after they happened. Medical systems often dismiss ND people's pain reports as exaggerated or fabricated, creating trauma around seeking care.</p>
+                        <p class="signal-reframe">✦ Your pain is real. You are not dramatic, drug-seeking, or exaggerating. Pain that is different in quality, timing, or intensity from what medical providers expect is still valid pain that deserves care.</p>
+                    </div>
+                </div>
+
+                <div class="signal-card" onclick="toggleSignal(this)">
+                    <div class="signal-card-header">
+                        <span class="signal-icon">💓</span>
+                        <div>
+                            <div class="signal-title">Anxiety & Stress</div>
+                            <div class="signal-subtitle">Threat-response signals</div>
+                        </div>
+                        <span class="signal-arrow">▼</span>
+                    </div>
+                    <div class="signal-body">
+                        <p class="signal-nd">For many ND people, the body's threat-detection system is calibrated more sensitively — or has been conditioned by repeated invalidation, bullying, or trauma to stay on high alert. The result: anxiety signals that feel disproportionate to observers, but are genuinely arising from a nervous system that has learned it needs to stay ready. Interoceptive alexithymia can also make anxiety feel like "a vague badness" with no identifiable location.</p>
+                        <p class="signal-reframe">✦ Your nervous system is responding to patterns it has learned. That's intelligent, not broken. The path forward isn't to silence anxiety — it's to help your nervous system learn, over time, what is and isn't a genuine threat in your current life.</p>
+                    </div>
+                </div>
+
+                <div class="signal-card" onclick="toggleSignal(this)">
+                    <div class="signal-card-header">
+                        <span class="signal-icon">🌡️</span>
+                        <div>
+                            <div class="signal-title">Temperature & Sensation</div>
+                            <div class="signal-subtitle">Sensory signals</div>
+                        </div>
+                        <span class="signal-arrow">▼</span>
+                    </div>
+                    <div class="signal-body">
+                        <p class="signal-nd">Sensory processing differences mean temperature, touch, and physical sensation can be significantly amplified, dampened, or confusing. Being cold when others are hot (or vice versa), not noticing you're overheating, or struggling to locate where a sensation is coming from are all real ND experiences. These aren't preferences or drama — they're how your sensory system is wired.</p>
+                        <p class="signal-reframe">✦ Dressing for your actual sensory needs, adjusting your environment, and advocating for your comfort aren't demands — they're self-care. You know your body's sensory experience better than anyone else in the room.</p>
+                    </div>
+                </div>
+
+                <div class="signal-card" onclick="toggleSignal(this)">
+                    <div class="signal-card-header">
+                        <span class="signal-icon">🧠</span>
+                        <div>
+                            <div class="signal-title">The "Something Is Off" Signal</div>
+                            <div class="signal-subtitle">Diffuse interoceptive awareness</div>
+                        </div>
+                        <span class="signal-arrow">▼</span>
+                    </div>
+                    <div class="signal-body">
+                        <p class="signal-nd">Many ND people describe a feeling they can't quite name — a sense of wrongness, unease, or "not okay" that doesn't have a clear label or location. This is often the nervous system's way of signaling that something is off — overstimulation, unmet need, emotional processing, or threat detection — before it can be verbalized. In a world that demands precision ("but what exactly is wrong?"), this signal often gets dismissed or invalidated.</p>
+                        <p class="signal-reframe">✦ "Something feels off" is information. You don't need to name it perfectly to honor it. Acting on vague-but-real signals — resting, leaving a situation, asking for support — is body intelligence, not overreaction.</p>
+                    </div>
+                </div>
+
+            </div>
+
+            <div class="discussion-box">
+                <div class="disc-label">◈ Discussion Prompts</div>
+                <ul>
+                    <li>Which of these signals resonates most with your experience?</li>
+                    <li>Have you ever been told a body signal you were reporting wasn't real or was exaggerated? What was that like?</li>
+                    <li>Are there signals you've gotten better at listening to? How did that happen?</li>
+                </ul>
+            </div>
+
+            <div class="pass-reminder">
+                <span class="sym">◇</span>
+                <div>Listening without sharing is full participation. Take what is useful; leave what isn't.</div>
+            </div>
+        </div>
+
+    </div>
+
+    <!-- ─── SECTION 4: RECLAIMING TRUST ─── -->
+    <div class="section" id="s4">
+
+        <div class="card calm">
+            <h2>
+                <div class="icon-circle icon-calm" aria-hidden="true">✦</div>
+                Reclaiming Body Trust
+                <span class="timing-badge">12 min</span>
+            </h2>
+
+            <p style="color: var(--slate); line-height: 1.8; margin-bottom: 1.5rem;">
+                Many of us have been taught — explicitly or implicitly — to override our body's signals. 
+                To finish our plates even when full. To push through pain. To dismiss exhaustion as 
+                laziness. To question whether our experience is "real enough." 
+                <strong>Reclaiming body trust is a genuine act of self-respect and, for many ND people, a form of healing.</strong>
+            </p>
+
+            <h3 style="color: var(--deep-teal); margin-bottom: 1rem;">Reframing the Stories We Were Told</h3>
+            <p style="color: var(--slate); margin-bottom: 1.25rem; font-size: 0.95rem;">These are real things ND people have been told about their body signals — and how we might reframe them.</p>
+
+            <div class="reframe-grid">
+                <div class="reframe-card">
+                    <div class="reframe-old">
+                        <div class="reframe-label label-old">Old story</div>
+                        <p>"You can't still be hungry — you just ate."</p>
+                    </div>
+                    <div class="reframe-new">
+                        <div class="reframe-label label-new">Body truth</div>
+                        <p>My hunger signals work differently. Trusting my body's cues is how I take care of myself.</p>
+                    </div>
+                </div>
+                <div class="reframe-card">
+                    <div class="reframe-old">
+                        <div class="reframe-label label-old">Old story</div>
+                        <p>"You're being dramatic — it's not that painful."</p>
+                    </div>
+                    <div class="reframe-new">
+                        <div class="reframe-label label-new">Body truth</div>
+                        <p>I am the only expert on my sensory experience. My pain is real and deserves care.</p>
+                    </div>
+                </div>
+                <div class="reframe-card">
+                    <div class="reframe-old">
+                        <div class="reframe-label label-old">Old story</div>
+                        <p>"You're just tired because you don't try hard enough."</p>
+                    </div>
+                    <div class="reframe-new">
+                        <div class="reframe-label label-new">Body truth</div>
+                        <p>My nervous system works harder than most people realize. Rest is a legitimate and important need.</p>
+                    </div>
+                </div>
+                <div class="reframe-card">
+                    <div class="reframe-old">
+                        <div class="reframe-label label-old">Old story</div>
+                        <p>"You're making things up / looking for attention."</p>
+                    </div>
+                    <div class="reframe-new">
+                        <div class="reframe-label label-new">Body truth</div>
+                        <p>Advocating for my needs is not performance. My body's signals are trustworthy information.</p>
+                    </div>
+                </div>
+            </div>
+
+            <h3 style="color: var(--deep-teal); margin: 1.5rem 0 1rem;">Small Practices for Building Body Trust</h3>
+
+            <div class="practice-grid">
+                <div class="practice-card">
+                    <h4>◎ The Body Check-In</h4>
+                    <p>Once or twice a day, pause and ask: What is my body telling me right now? Not "what should I feel" — just "what's actually here?" Hunger? Tension? Heaviness? You don't have to do anything with the answer. Just notice.</p>
+                </div>
+                <div class="practice-card">
+                    <h4>◈ Name It Without Judgment</h4>
+                    <p>When a signal arises, try: "My body is telling me [something]." Drop the word "just" — "I'm just tired" diminishes real information. "I'm tired" is a complete, valid sentence.</p>
+                </div>
+                <div class="practice-card">
+                    <h4>✦ Respond to One Signal Today</h4>
+                    <p>Choose one body signal this week and respond to it as though it's reliable information. Drink water when thirsty. Rest when tired. Step outside when restless. Notice what happens.</p>
+                </div>
+                <div class="practice-card">
+                    <h4>❀ Regulate First, Assess Second</h4>
+                    <p>When a signal feels confusing or overwhelming, try regulating your nervous system first (a few slow breaths, orienting to your surroundings) and then check in with the signal again. Signals are clearer in ventral vagal than in fight/flight/freeze.</p>
+                </div>
+            </div>
+
+            <div class="info-block earth" style="margin-top: 1.5rem;">
+                <h3>A Note on ED Treatment Context</h3>
+                <p>
+                    For those in eating disorder treatment, reconnecting with interoceptive signals — especially 
+                    hunger and fullness — is often a central part of recovery. ND differences in interoception 
+                    are real and recognized in eating disorder research. If you notice this topic intersecting 
+                    with your treatment goals, it's worth bringing to your individual treatment team.
+                </p>
+            </div>
+
+            <div class="discussion-box">
+                <div class="disc-label">◈ Discussion Prompts</div>
+                <ul>
+                    <li>Which of the "old stories" felt familiar? What impact has it had?</li>
+                    <li>Have you ever taken action on a body signal and been glad you did? What was that like?</li>
+                    <li>What would it mean for you, personally, to trust your body a little more?</li>
+                </ul>
+            </div>
+
+            <div class="pass-reminder">
+                <span class="sym">◇</span>
+                <div>All of this is an invitation, not a prescription. You get to decide what body trust looks like for you.</div>
+            </div>
+        </div>
+
+    </div>
+
+    <!-- ─── SECTION 5: CLOSING ─── -->
+    <div class="section" id="s5">
+
+        <div class="card earth">
+            <h2>
+                <div class="icon-circle icon-earth" aria-hidden="true">❀</div>
+                Closing & Integration
+                <span class="timing-badge">10 min</span>
+            </h2>
+
+            <div class="affirmation-block">
+                <blockquote>
+                    "The body is not an obstacle to understanding the mind. The body is the mind's home, 
+                    and learning to live there — on your own terms — is one of the most radical acts of self-respect."
+                </blockquote>
+                <cite>— Adapted for ND Body Trust</cite>
+            </div>
+
+            <div class="info-block teal">
+                <h3>What We Explored Today</h3>
+                <p>
+                    We looked at interoception through a neurodivergent lens — not as a deficit to fix, 
+                    but as a system that works differently and deserves understanding. We explored how the 
+                    nervous system shapes what signals we can access, why many ND people have learned to 
+                    distrust their bodies, and what it might look like to begin reclaiming that trust — 
+                    gently, at your own pace.
+                </p>
+            </div>
+
+            <h3 style="color: var(--deep-teal); margin: 1.5rem 0 1rem;">Closing Round</h3>
+            <p style="color: var(--slate); margin-bottom: 1.25rem; font-size: 0.97rem;">
+                Choose one that feels right to share — or pass. All are valid.
+            </p>
+
+            <ul class="closing-prompts">
+                <li>
+                    <span class="sym">✿</span>
+                    <div>One thing from today that I want to remember or carry with me...</div>
+                </li>
+                <li>
+                    <span class="sym">◈</span>
+                    <div>One body signal I want to practice listening to this week...</div>
+                </li>
+                <li>
+                    <span class="sym">❀</span>
+                    <div>One old story about my body I'd like to gently challenge...</div>
+                </li>
+                <li>
+                    <span class="sym">◇</span>
+                    <div>I'm passing — and being here today was enough.</div>
+                </li>
+            </ul>
+
+            <div class="info-block lavender" style="margin-top: 1.5rem;">
+                <h3>A Reminder for After Group</h3>
+                <p>
+                    Body trust isn't built in a single session. It's a practice — sometimes slow, sometimes 
+                    nonlinear, always on your terms. If today brought up something tender, give yourself 
+                    permission to be gentle with yourself. You're doing important work just by showing up.
+                </p>
+            </div>
+
+            <div class="pass-reminder" style="margin-top: 1.25rem;">
+                <span class="sym">◇</span>
+                <div>
+                    <strong>If you need support after group:</strong> Please reach out to your treatment team, 
+                    a trusted person in your life, or crisis support if you're in distress. 
+                    Taking care of yourself is exactly what this group is about.
+                </div>
+            </div>
+        </div>
+
+    </div>
+
+</div>
+
+<script>
+    function showSection(index) {
+        document.querySelectorAll('.section').forEach((s, i) => {
+            s.classList.toggle('active', i === index);
+        });
+        document.querySelectorAll('.nav-pill').forEach((p, i) => {
+            p.classList.toggle('active', i === index);
+        });
+        window.scrollTo({ top: 0, behavior: 'smooth' });
+    }
+
+    function toggleSignal(card) {
+        const isOpen = card.classList.contains('open');
+        document.querySelectorAll('.signal-card').forEach(c => c.classList.remove('open'));
+        if (!isOpen) card.classList.add('open');
+    }
+</script>
+</body>
+</html>
